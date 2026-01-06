@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | TradeMate</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">Trade<span>Mate</span></div>
+
+    <nav>
+      <a class="active" onclick="loadPage('home')">🏠 Home</a>
+      <a onclick="loadPage('products')">📦 Products</a>
+      <a onclick="loadPage('favorites')">❤️ Favorites</a>
+      <a onclick="loadPage('inbox')">📩 Inbox</a>
+      <a onclick="loadPage('pricing')">💲 Pricing</a>
+      <a onclick="loadPage('calendar')">📅 Calendar</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a onclick="loadPage('settings')">⚙ Settings</a>
+      <a href="login.html">⏻ Logout</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <input type="text" placeholder="Search">
+      <div class="topbar-right">
+        <span class="notification">🔔<small>6</small></span>
+        <div class="user" onclick="loadPage('profile')" style="cursor:pointer">
+  <img src="user.jpg" alt="">
+  <div>
+    <strong>Moni Roy</strong>
+    <small>Admin</small>
+  </div>
+</div>
+
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div id="page-content"></div>
+
+  </main>
+</div>
+
+<!-- ===== PAGE TEMPLATES ===== -->
+
+<!-- HOME -->
+<template id="home-page">
+  <h1>Home</h1>
+  <section class="card">
+    <h2>Sales Details</h2>
+    <canvas id="salesChart"></canvas>
+  </section>
+</template>
+
+<!-- PRODUCTS -->
+<template id="products-page">
+  <h2>Products</h2>
+  <div class="promo-banner">
+    <div class="promo-text">
+      <small>September 12-22</small>
+      <h3>Enjoy free home delivery in this summer</h3>
+      <p>Designer Dresses - Pick from trendy Designer Dress.</p>
+      <button class="promo-btn">Get Started</button>
+    </div>
+  </div>
+</template>
+
+<!-- FAVORITES -->
+<template id="favorites-page">
+  <h2>Favorites</h2>
+  <div class="products-grid">
+    <div class="product-card">
+      <img src="assets/watch.png" alt="">
+      <h4>Apple Watch Series 4</h4>
+      <p class="price">$120.00</p>
+      <button>Edit Product</button>
+      <span class="heart">♥</span>
+    </div>
+  </div>
+</template>
+
+<!-- INBOX -->
+<template id="inbox-page">
+  <h2>Inbox</h2>
+
+  <div class="inbox-tabs">
+    <button class="active">Incoming Messages</button>
+    <button>Outgoing Messages</button>
+    <button class="new-msg">New Message</button>
+  </div>
+
+  <div class="message-card">
+    <strong>Name</strong>
+    <p>Hello name I tried to...</p>
+    <small>2025-02-27 10:34</small>
+    <button class="reply">Reply</button>
+  </div>
+</template>
+
+<!-- PRICING -->
+<template id="pricing-page">
+  <h2>Pricing</h2>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <h4>Basic</h4>
+      <h1>$14.99</h1>
+      <ul>
+        <li>Free Setup</li>
+        <li>Bandwidth Limit 10 GB</li>
+        <li>20 User Connection</li>
+      </ul>
+      <button>Get Started</button>
+    </div>
+
+    <div class="pricing-card">
+      <h4>Basic</h4>
+      <h1>$49.99</h1>
+      <ul>
+        <li>Free Setup</li>
+        <li>Bandwidth Limit 50 GB</li>
+        <li>20 User Connection</li>
+      </ul>
+      <button>Get Started</button>
+    </div>
+
+    <div class="pricing-card">
+      <h4>Basic</h4>
+      <h1>$89.99</h1>
+      <ul>
+        <li>Free Setup</li>
+        <li>Unlimited Bandwidth</li>
+        <li>20 User Connection</li>
+      </ul>
+      <button>Get Started</button>
+    </div>
+  </div>
+</template>
+
+<template id="calendar-page">
+  <h2>Calender</h2>
+
+  <div class="calendar-box">
+    <div class="calendar-header">
+      <button>&lt;</button>
+      <strong>October 2019</strong>
+      <button>&gt;</button>
+
+      <div class="calendar-view">
+        <button>Day</button>
+        <button>Week</button>
+        <button class="active">Month</button>
+      </div>
+    </div>
+
+    <table class="calendar-table">
+      <thead>
+        <tr>
+          <th>MON</th><th>TUE</th><th>WED</th>
+          <th>THU</th><th>FRI</th><th>SAT</th><th>SUN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
+        </tr>
+        <tr>
+          <td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td>
+        </tr>
+        <tr>
+          <td class="event">15<br><small>Design</small></td>
+          <td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</template>
+
+<template id="settings-page">
+  <h2>Settings</h2>
+
+  <div class="settings-card">
+    <div class="upload-logo">
+      <div class="logo-circle">📷</div>
+      <p>Upload Logo</p>
+    </div>
+
+    <form class="settings-form">
+      <input type="text" placeholder="Site Name">
+      <input type="text" placeholder="Copy Right">
+
+      <input type="text" placeholder="SEO Title">
+      <textarea placeholder="SEO Description"></textarea>
+
+      <input type="text" placeholder="SEO Keywords">
+
+      <button type="submit" class="primary-btn">Save</button>
+    </form>
+  </div>
+</template>
+
+<template id="profile-page">
+  <h2>Profile</h2>
+
+  <div class="profile-card">
+    <div class="profile-cover"></div>
+
+    <div class="profile-info">
+      <img src="user.jpg" class="profile-avatar">
+      <h3>Moni Roy</h3>
+
+      <div class="profile-details">
+        <div>
+          <strong>Location</strong>
+          <p>Jordan - Amman</p>
+        </div>
+        <div>
+          <strong>Phone</strong>
+          <p>+962700000000</p>
+        </div>
+        <div>
+          <strong>Email</strong>
+          <p>abc123@mail.com</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+
+<script src="js/main.js"></script>
+
+<script>
+  const pageContent = document.getElementById("page-content");
+
+  function loadPage(page) {
+    const template = document.getElementById(page + "-page");
+    pageContent.innerHTML = template.innerHTML;
+
+    if (page === "home") initChart();
+  }
+
+  function initChart() {
+    const ctx = document.getElementById('salesChart');
+    if (!ctx) return;
+
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['5k','10k','15k','20k','25k','30k'],
+        datasets: [{
+          data: [20,45,30,85,40,55],
+          borderColor: '#3b82f6',
+          backgroundColor: 'rgba(59,130,246,0.15)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: { plugins: { legend: { display: false } } }
+    });
+  }
+
+  // load home by default
+  loadPage('home');
+</script>
+
+</body>
+</html>
+
